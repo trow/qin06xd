@@ -1,0 +1,24 @@
+BACKUP ~qin06xd/backup~                                       
+AUTHOR ~564583636@qq.com~   
+
+README ~%MOD_FOLDER%/tra/%LANGUAGE%/readme.txt~
+
+VERSION ~v1.25~
+
+AUTO_EVAL_STRINGS
+
+AUTO_TRA ~%MOD_FOLDER%/tra/%s~
+
+
+LANGUAGE  ~Simplified Chinese~	~schinese~  
+								~qin06xd/tra/schinese/prompts.tra~                     
+								~qin06xd/tra/schinese/setup.tra~
+								~qin06xd/tra/schinese/qin06xd.tra~   
+
+BEGIN @9901
+SUBCOMPONENT @9910
+INCLUDE ~%MOD_FOLDER%/lib/basic.tpa~
+
+
+
+
