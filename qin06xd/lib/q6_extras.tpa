@@ -1,0 +1,118 @@
+// ============================================================================
+// 烤鱼版附加修改（2026-12-26）：原文件保持不动，本文件只追加
+// ----------------------------------------------------------------------------
+//   - 子法术描述补全（对应 gsConfigIA u005）：23 个子法术，TRA @2000..@2022
+//   - 二级技能名 ASCII 前缀排序（对应 gsConfigIA u006）：16 个，TRA @2023..@2038
+//   - 扣属性技能剩余属性播报（对应 gsConfigIA u007）：仅检测到 EEex 时安装 M_GSQ6.lua 并追加 10 个 402 效果
+// ============================================================================
+
+// ---- 子法术描述 ----
+COPY_EXISTING ~q6xdb0.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2000
+COPY_EXISTING ~q6xdb3.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2001
+COPY_EXISTING ~q6xdb1.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2002
+COPY_EXISTING ~q6xdb2.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2003
+COPY_EXISTING ~q6xdc1.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2004
+COPY_EXISTING ~q6xdc2.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2005
+COPY_EXISTING ~q6xdc3.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2006
+COPY_EXISTING ~q6xdc4.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2007
+COPY_EXISTING ~q6xdc5.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2008
+COPY_EXISTING ~q6xdc6.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2009
+COPY_EXISTING ~q6xdc7.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2010
+COPY_EXISTING ~q6xdd1.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2011
+COPY_EXISTING ~q6xdd2.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2012
+COPY_EXISTING ~q6xdd3.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2013
+COPY_EXISTING ~q6xdd4.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2014
+COPY_EXISTING ~q6xdd5.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2015
+COPY_EXISTING ~q6xdr1.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2016
+COPY_EXISTING ~q6xdr2.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2017
+COPY_EXISTING ~q6xdr3.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2018
+COPY_EXISTING ~q6xdt1.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2019
+COPY_EXISTING ~q6xdt2.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2020
+COPY_EXISTING ~q6xdt3.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2021
+COPY_EXISTING ~q6xdt4.spl~ ~override~
+	SAY UNIDENTIFIED_DESC @2022
+
+// ---- 二级技能名 ASCII 前缀排序 ----
+COPY_EXISTING ~q6xdb0.spl~ ~override~
+	SAY 0x8 @2023
+COPY_EXISTING ~q6xdb1.spl~ ~override~
+	SAY 0x8 @2024
+COPY_EXISTING ~q6xdb2.spl~ ~override~
+	SAY 0x8 @2025
+COPY_EXISTING ~q6xdb3.spl~ ~override~
+	SAY 0x8 @2026
+COPY_EXISTING ~q6xdd1.spl~ ~override~
+	SAY 0x8 @2027
+COPY_EXISTING ~q6xdd2.spl~ ~override~
+	SAY 0x8 @2028
+COPY_EXISTING ~q6xdd3.spl~ ~override~
+	SAY 0x8 @2029
+COPY_EXISTING ~q6xdd4.spl~ ~override~
+	SAY 0x8 @2030
+COPY_EXISTING ~q6xdd5.spl~ ~override~
+	SAY 0x8 @2031
+COPY_EXISTING ~q6xdc1.spl~ ~override~
+	SAY 0x8 @2032
+COPY_EXISTING ~q6xdc2.spl~ ~override~
+	SAY 0x8 @2033
+COPY_EXISTING ~q6xdc3.spl~ ~override~
+	SAY 0x8 @2034
+COPY_EXISTING ~q6xdc4.spl~ ~override~
+	SAY 0x8 @2035
+COPY_EXISTING ~q6xdc5.spl~ ~override~
+	SAY 0x8 @2036
+COPY_EXISTING ~q6xdc6.spl~ ~override~
+	SAY 0x8 @2037
+COPY_EXISTING ~q6xdc7.spl~ ~override~
+	SAY 0x8 @2038
+
+// ---- 扣属性技能剩余属性播报（仅 EEex 可用时） ----
+DEFINE_ACTION_FUNCTION q6_cost_msg_add INT_VAR q6_attr=0 q6_cost=0 q6_tgt=1 STR_VAR q6_spl=~~ BEGIN
+	ACTION_IF FILE_EXISTS_IN_GAME ~%q6_spl%.spl~ BEGIN
+		ACTION_IF FILE_CONTAINS_EVALUATED (~%q6_spl%.spl~ ~Q6COST~) BEGIN
+			PRINT ~[qin06xd] %q6_spl%.spl 已含 402 提示，跳过~
+		END ELSE BEGIN
+			COPY_EXISTING ~%q6_spl%.spl~ ~override~
+				LPF ADD_SPELL_EFFECT INT_VAR opcode=402 target=q6_tgt timing=0 duration=0 parameter1=q6_attr parameter2=q6_cost probability1=100 STR_VAR resource=~Q6COST~ END
+		END
+	END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~M___EEex.lua~ BEGIN
+	PRINT ~[qin06xd] 检测到 EEex：安装 M_GSQ6.lua，给 10 个末位扣属性子法术追加 402 提示~
+	COPY ~%MOD_FOLDER%/lua/M_GSQ6.lua~ ~override/M_GSQ6.lua~
+	LAF q6_cost_msg_add INT_VAR q6_attr=1 q6_cost=2 q6_tgt=1 STR_VAR q6_spl=~q6xdt1c~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=1 q6_cost=3 q6_tgt=1 STR_VAR q6_spl=~q6xdt2c~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=1 q6_cost=3 q6_tgt=1 STR_VAR q6_spl=~q6xdt3c~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=2 q6_cost=2 q6_tgt=1 STR_VAR q6_spl=~q6xdr1c~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=2 q6_cost=3 q6_tgt=1 STR_VAR q6_spl=~q6xdr2c~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=2 q6_cost=2 q6_tgt=1 STR_VAR q6_spl=~q6xdr3c~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=3 q6_cost=1 q6_tgt=1 STR_VAR q6_spl=~q6xdl0~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=3 q6_cost=1 q6_tgt=1 STR_VAR q6_spl=~q6xdc3a~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=3 q6_cost=2 q6_tgt=1 STR_VAR q6_spl=~q6xdc4a~ END
+	LAF q6_cost_msg_add INT_VAR q6_attr=4 q6_cost=1 q6_tgt=1 STR_VAR q6_spl=~q6xdx0~ END
+END ELSE BEGIN
+	PRINT ~[qin06xd] 未检测到 EEex（M___EEex.lua），跳过扣属性提示~
+END

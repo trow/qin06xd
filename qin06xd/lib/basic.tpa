@@ -702,3 +702,5 @@ COPY_EXISTING_REGEXP ~^Q6XD.*\.spl$~ override
       match_opcode = 328
     END
   BUT_ONLY
+
+INCLUDE ~%MOD_FOLDER%/lib/q6_extras.tpa~
